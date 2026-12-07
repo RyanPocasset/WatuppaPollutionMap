@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive map of the Watuppa Ponds, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp in Fall River and Westport, MA and Tiverton, RI: where a model predicts metals are most likely to have built up in shoreline soil and swamp peat, and the spatially balanced sample drawn to test it. Produced by PPLT AGIKS, Pocasset Pokanoket Land Trust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-80 0 560 560'%3E%3Cpath d='M24 30H376L200 280Z' fill='%2316283A'/%3E%3Cpath d='M24 530H376L200 280Z' fill='%232A5443'/%3E%3Ccircle cx='200' cy='280' r='44' fill='%23fff'/%3E%3Ccircle cx='200' cy='280' r='30' fill='%23A9572A'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Watuppa Ponds and Pocasset Swamp: pollution map">
+<meta property="og:description" content="Predicted metal hotspots in shoreline soil and swamp peat across the Watuppa Ponds watershed, and the sample drawn to test them. Produced by PPLT AGIKS, Pocasset Pokanoket Land Trust.">
+<meta property="og:site_name" content="PPLT AGIKS">
+<title>Watuppa Ponds and Pocasset Swamp: pollution map · PPLT AGIKS</title>
+<meta name="claude:search" content="Interactive Leaflet map of predicted metal hotspots along the Watuppa Ponds, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp, with a shoreline hazard index, swamp hazard classes and a 350-point GRTS sampling plan. Readers switch layers, pick a study unit to see its numbers, and open short stories that zoom the map. A field-notebook side panel sits beside leaf-off aerial imagery and lidar relief. Also called a contamination prediction map or soil sampling design map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+/* Field-notebook layout shared with the other PPLT AGIKS maps: panel left, map right; legends sit beside the toggles they explain, stories carry their own sources. */
+:root{
+  --paper:#f2f4f0; --panel:#ffffff; --ink:#1c2620; --muted:#5a6a61; --rule:#d5dbd3; --accent:#2c6a4c; --accent-ink:#ffffff; --mapbg:#dfe4dc; --warn:#8a5a00; --water:#2b6f99;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#121815;--panel:#18201c;--ink:#e2e9e4;--muted:#9aaba1;--rule:#2d3a33;--accent:#7cc09b;--accent-ink:#0e1712;--mapbg:#1d2521;--warn:#e0b25c;--water:#7fb6dc;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#121815;--panel:#18201c;--ink:#e2e9e4;--muted:#9aaba1;--rule:#2d3a33;--accent:#7cc09b;--accent-ink:#0e1712;--mapbg:#1d2521;--warn:#e0b25c;--water:#7fb6dc;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:14px/1.45 var(--f-body)}
+.app{display:grid;grid-template-columns:400px 1fr;height:100%;position:relative}
+aside{background:var(--panel);border-right:1px solid var(--rule);overflow-y:auto;padding:16px 18px 28px;display:flex;flex-direction:column;gap:14px}
+h1{font:600 22px/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:600 15px/1.2 var(--f-display);margin:0 0 6px;letter-spacing:.01em;text-wrap:balance}
+h3{font:600 14px/1.25 var(--f-display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.kicker{display:flex;align-items:center;gap:7px;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.kicker svg{width:13px;height:18px;flex:none}
+section{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:12px}
+label{cursor:pointer}
+select,input[type=range]{width:100%}
+select{font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tabs button,.story button{font:500 12.5px var(--f-body);padding:5px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg.small button{font-size:12px;padding:4px 8px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.tabs button{font-weight:600;padding:6px 12px}
+details.grp{border-top:1px solid var(--rule);padding-top:10px}
+details.grp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary h2{margin:0}
+details.grp>summary::after{content:"+";font:600 15px var(--f-body);color:var(--muted)}
+details.grp[open]>summary::after{content:"–"}
+.gdesc{font-size:12.5px;color:var(--muted);margin:6px 0 8px;max-width:65ch}
+.lay{display:flex;flex-direction:column;gap:3px;margin-bottom:6px}
+.lay>label{display:flex;gap:8px;align-items:flex-start;font-weight:600}
+.lay>label input{margin-top:3px}
+.lay .xtra{margin:4px 0 4px 24px;display:flex;flex-direction:column;gap:5px}
+.legend{display:grid;grid-template-columns:14px 1fr;gap:3px 8px;margin:2px 0 4px 24px;font-size:12.5px;color:var(--muted)}
+.legend .num{float:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sw{width:14px;height:12px;border-radius:2px;margin-top:3px;border:1px solid rgba(0,0,0,.15)}
+.dot{width:10px;height:10px;border-radius:50%;margin:4px 2px 0;border:1.5px solid #222}
+.ring{width:8px;height:8px;border-radius:50%;margin:4px 2px 0;border:2.5px solid #222;background:#fff}
+.sq{width:9px;height:9px;margin:4px 2px 0;border:1.5px solid #222;transform:rotate(45deg)}
+.line{height:0;border-top:3px solid;margin-top:8px;width:14px}
+.ramp{grid-column:1/-1;height:10px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}
+.rampl{grid-column:1/-1;display:flex;justify-content:space-between;font-size:11.5px;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) fit-content(52%);gap:3px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.stats .v{text-align:right;font-weight:600}
+.stats .w{grid-column:1/-1;color:var(--muted);font-size:12.5px}
+.stats .h{grid-column:1/-1;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px;font-weight:600;text-align:left}
+.note{font-size:12.5px;color:var(--muted)}
+.note p{margin:0 0 8px;max-width:65ch}
+.flag{border-left:3px solid var(--warn);padding:6px 10px;background:color-mix(in srgb,var(--warn) 9%,transparent);font-size:12.5px;border-radius:0 6px 6px 0}
+.chip{display:inline-block;font:600 11px var(--f-body);padding:1px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.chip.ind{border-color:#8a5a00;color:#8a5a00}
+.chip.us{border-color:#2b6f99;color:#2b6f99}
+.chip.geo{border-color:#6b5b2b;color:#6b5b2b}
+.chip.eco{border-color:#2c6a4c;color:#2c6a4c}
+.chip.tox{border-color:#a3271b;color:#a3271b}
+:root[data-theme="dark"] .chip.ind,:root[data-theme="dark"] .chip.geo{color:#e0b25c;border-color:#e0b25c}
+:root[data-theme="dark"] .chip.us{color:#7fb6dc;border-color:#7fb6dc}
+:root[data-theme="dark"] .chip.eco{color:#7cc09b;border-color:#7cc09b}
+:root[data-theme="dark"] .chip.tox{color:#f08a7e;border-color:#f08a7e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.ind,:root:not([data-theme="light"]) .chip.geo{color:#e0b25c;border-color:#e0b25c}:root:not([data-theme="light"]) .chip.us{color:#7fb6dc;border-color:#7fb6dc}:root:not([data-theme="light"]) .chip.eco{color:#7cc09b;border-color:#7cc09b}:root:not([data-theme="light"]) .chip.tox{color:#f08a7e;border-color:#f08a7e}}
+.story{border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.story .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.story p{margin:0;max-width:65ch;font-size:13.5px}
+.story ul.src,.about ul.src{margin:2px 0 0 18px;padding:0;font-size:12px;color:var(--muted)}
+.story ul.src a,.about ul.src a{color:var(--muted)}
+.story button{align-self:flex-start}
+.about{display:flex;flex-direction:column;gap:10px}
+.about h2{margin-top:6px}
+.about p{margin:0;max-width:65ch;font-size:13px}
+.about ul{margin:0 0 0 18px;padding:0;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
+.cite{font-size:12.5px;border-left:3px solid var(--rule);padding:4px 10px;color:var(--ink)}
+.companion{font-size:12.5px;margin-top:4px}
+.companion a{color:var(--accent);font-weight:600}
+#map{height:100%;background:var(--mapbg)}
+#mapwrap{position:relative;height:100%;min-width:0}
+.maptools{position:absolute;top:10px;left:52px;z-index:1200;display:flex;gap:6px}
+.maptools button{font:600 12.5px var(--f-body);padding:6px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.3);background:#fff;color:#1c2620;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.app.collapsed{grid-template-columns:1fr}
+.app.collapsed aside{display:none}
+.leaflet-container{font:13px var(--f-body);background:var(--mapbg)}
+.leaflet-popup-content{margin:10px 12px;min-width:240px;max-width:330px}
+.pp h3{font:600 14px var(--f-display);margin:0 0 4px;color:#1c2620}
+.pp p{margin:0 0 6px;font-size:12.5px;color:#1c2620}
+.pp table{border-collapse:collapse;font-size:12px;color:#1c2620}
+.pp td{padding:1px 6px 1px 0;vertical-align:top}
+.pp td:first-child{color:#5a6a61;white-space:nowrap;padding-right:10px}
+.pp .bar{display:inline-block;height:8px;border-radius:2px;background:#a3271b;vertical-align:middle;margin-right:5px}
+.wlabel{font:italic 600 11.5px var(--f-body);color:#0d3a5c;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.rlabel{font:italic 500 11px var(--f-body);color:#2b2b2b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.tlabel{font:600 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#3b3b3b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap}
+.flabel{font:600 12px var(--f-display);color:#6b2f12;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff;white-space:nowrap}
+.plabel{font:600 10.5px var(--f-body);color:#1c2620;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+.credit{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.01em}
+.credit b{color:var(--ink);font-weight:650}
+.sbtn[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.sleg{margin:8px 0 2px}
+@media (max-width:820px){
+  .app,.app.collapsed{grid-template-columns:1fr}
+  aside{position:absolute;z-index:1100;top:0;left:0;bottom:0;width:min(400px,90vw);box-shadow:4px 0 18px rgba(0,0,0,.25)}
+  #mapwrap{grid-column:1}
+  .app:not(.collapsed) .maptools{position:fixed;left:auto;right:8px;top:8px}
+  aside header{padding-right:96px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.leaflet-bottom.leaflet-right{max-width:calc(100% - 118px)}
+@media (max-width:820px){.leaflet-control-attribution{font-size:10px;line-height:1.35}}
+.dl{display:flex;flex-direction:column;gap:8px}
+.dl .row{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.dl input[type=number]{width:4.4em;font:inherit;padding:5px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.dl .btns{display:flex;flex-wrap:wrap;gap:6px}
+.dl .btns button{font:600 12.5px var(--f-body);padding:7px 12px;min-height:36px;border-radius:999px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer}
+.dl .btns button:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+.dl .btns button:disabled{opacity:.45;cursor:default}
+.dl .count{font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.filt{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:13px}
+.filt input{margin-top:3px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <header>
+    <div class="kicker"><svg viewBox="0 0 400 560" aria-hidden="true"><path d="M24 30H376L200 280Z" fill="#16283A"/><path d="M24 530H376L200 280Z" fill="#2A5443"/><circle cx="200" cy="280" r="44" fill="#fff"/><circle cx="200" cy="280" r="30" fill="#A9572A"/></svg><span>Pollution map · December 2026</span></div>
+    <h1>Watuppa Ponds and Pocasset Swamp: predicted metal hotspots and the sampling plan</h1>
+    <div class="sub">Six study units in Fall River and Westport, MA and Tiverton, RI: North and South Watuppa Ponds, the pond-swamp at the head of North Watuppa, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp. A model’s ranking of where shoreline soil and swamp peat are most likely to carry metals above state soil standards, and the points drawn to test it. Leaf-off base map (MA spring 2025, RI March 2026) and USGS 3DEP lidar relief.</div>
+    <div class="credit">Produced by <b>PPLT AGIKS</b>, Pocasset Pokanoket Land Trust</div>
+    <div class="companion">Companion map: <a id="complink" href="#" target="_blank" rel="noopener">Watuppa pollution sources and land-use legacy</a></div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Panel sections">
+    <button type="button" role="tab" id="tb-map" aria-selected="true" aria-controls="tab-map">Map</button>
+    <button type="button" role="tab" id="tb-stories" aria-selected="false" aria-controls="tab-stories">Stories</button>
+    <button type="button" role="tab" id="tb-about" aria-selected="false" aria-controls="tab-about">About</button>
+  </nav>
+
+  <div id="tab-map" role="tabpanel" aria-labelledby="tb-map" style="display:flex;flex-direction:column;gap:14px">
+    <div class="flag">A prediction of where to test first, not a test result. No soil or peat in this map has been sampled for metals yet.</div>
+    <section aria-labelledby="h-place">
+      <h2 id="h-place">Place</h2>
+      <select id="place" aria-label="Zoom to a place"></select>
+      <div class="note" id="placenote"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section aria-labelledby="h-dl" class="dl">
+      <h2 id="h-dl">Download for fieldwork</h2>
+      <div class="note">The sample points as a field sheet with blank columns for field notes and lab results, and as GPS and GIS files. Coordinates are WGS84 decimal degrees.</div>
+      <label class="ctl" for="dl-unit">Points from</label>
+      <select id="dl-unit"></select>
+      <div class="row"><label for="dl-n">Points per unit and class</label><input type="number" id="dl-n" min="1" max="15" step="1" value="15"></div>
+      <div class="note">Taken in draw order, so any first few stay evenly spread. 15 takes them all.</div>
+      <label class="filt" for="dl-over"><input type="checkbox" id="dl-over" checked> <span>Include oversample (replacement) points</span></label>
+      <div class="count" id="dl-count" aria-live="polite"></div>
+      <div class="btns"><button type="button" id="dl-csv">Field sheet (CSV)</button><button type="button" id="dl-zip">GPS and GIS files (ZIP)</button><button type="button" id="dl-src">Sources upstream (CSV)</button></div>
+      <div class="note" id="dl-msg" role="status" aria-live="polite"></div>
+    </section>
+
+
+    <section aria-labelledby="h-base">
+      <h2 id="h-base">Imagery</h2>
+      <div class="ctl" id="lbl-basemap">Base map</div>
+      <div class="seg" role="group" aria-labelledby="lbl-basemap" id="basemap"></div>
+      <label for="op" class="note">Fill opacity for mapped areas</label>
+      <input type="range" id="op" min="0" max="100" value="60">
+    </section>
+
+    <div id="groups"></div>
+  </div>
+
+  <div id="tab-stories" role="tabpanel" aria-labelledby="tb-stories" hidden style="flex-direction:column;gap:4px">
+    <div class="note"><p>Each story walks through one part of the system: what surrounds it, what the model found and what has already been measured. <b>Show on map</b> zooms there and turns on the layers it uses; press it again to turn them off. Sources are listed under each story.</p></div>
+    <div id="stories"></div>
+  </div>
+
+  <div id="tab-about" role="tabpanel" aria-labelledby="tb-about" hidden style="flex-direction:column;gap:4px">
+    <div class="about" id="about"></div>
+  </div>
+</aside>
+<div id="mapwrap"><div id="map" role="region" aria-label="Map of predicted metal hotspots around the Watuppa Ponds, Stafford Pond, Sucker Brook and the Pocasset Cedar Swamp"></div><div class="maptools"><button id="tgl" type="button" aria-controls="side" aria-expanded="true">Hide panel</button></div></div>
+</div>
+<script src="lib/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.WPM, S=D.summary, SU=S.units;
+const Q=new URLSearchParams(location.search);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=v=>(Math.round(v*10)/10).toLocaleString();
+const fmt0=v=>Math.round(v).toLocaleString();
+const ac=ha=>ha*2.47105;
+const pct=v=>Math.round(v)+'%';
+document.getElementById('complink').href=D.companion_url||'#';
+const map=L.map('map',{preferCanvas:true,zoomSnap:0.25,maxZoom:19,minZoom:11.5});window._wpmMap=map;
+const canvas=L.canvas({padding:0.5,tolerance:6});
+map.attributionControl.setPrefix(false).addAttribution('Imagery: MassGIS 2025, RIGIS 2026 · Relief: USGS 3DEP · Model and sample: PPLT AGIKS · Water: USGS NHD · Roads: US Census · Sources in About · Leaflet');
+[['pOv',150],['pTile',160],['pRel',170],['pRaster',300]].forEach(([n,z])=>{const pn=map.createPane(n);pn.style.zIndex=z;pn.style.pointerEvents='none';});
+let OP=0.6;
+const app=document.querySelector('.app'), tgl=document.getElementById('tgl');
+function setPanel(open){app.classList.toggle('collapsed',!open);tgl.setAttribute('aria-expanded',String(open));tgl.textContent=open?'Hide panel':'Layers & info';setTimeout(()=>map.invalidateSize(),50);}
+tgl.addEventListener('click',()=>setPanel(app.classList.contains('collapsed')));
+setPanel(Q.get('panel')==='1'?true:(Q.get('panel')==='0'?false:!window.matchMedia('(max-width:820px)').matches));
+
+const CTX=L.latLngBounds(D.img.base.overview.b);
+function clampZoom(){const z=map.getBoundsZoom(CTX,false);map.setMinZoom(Math.max(11,Math.floor(z*4)/4));}
+clampZoom();map.setMaxBounds(CTX.pad(0.02));map.on('resize',clampZoom);
+
+/* ---------- tabs ---------- */
+const TABS=['map','stories','about'];
+function setTab(t){TABS.forEach(k=>{const b=document.getElementById('tb-'+k),p=document.getElementById('tab-'+k);const on=k===t;b.setAttribute('aria-selected',on);p.hidden=!on;p.style.display=on?'flex':'none';});}
+TABS.forEach(k=>document.getElementById('tb-'+k).addEventListener('click',()=>setTab(k)));
+
+/* ---------- base imagery (lazy) ---------- */
+const B=D.img.base; const cache={};
+function ovl(key,e,pane){if(!cache[key])cache[key]=L.imageOverlay(e.f,e.b,{interactive:false,pane});return cache[key];}
+let curBase=['leafoff','relief','none'].includes(Q.get('base'))?Q.get('base'):'leafoff';
+function refreshBase(){
+  const want=new Set(), z=map.getZoom(), vb=map.getBounds().pad(0.25);
+  if(curBase==='leafoff'){want.add('ov');if(z>=13.75)B.tiles.forEach((t,i)=>{if(vb.intersects(L.latLngBounds(t.b)))want.add('t_'+i);});}
+  else if(curBase==='relief')want.add('rel');
+  for(const k in cache){if(!want.has(k)&&map.hasLayer(cache[k]))map.removeLayer(cache[k]);}
+  want.forEach(k=>{let lay;
+    if(k==='ov')lay=ovl(k,B.overview,'pOv');
+    else if(k==='rel')lay=ovl(k,D.img.relief,'pRel');
+    else lay=ovl(k,B.tiles[+k.split('_')[1]],'pTile');
+    if(!map.hasLayer(lay))lay.addTo(map);});
+}
+map.on('moveend zoomend',refreshBase);
+const BASEMAPS=[['leafoff','Leaf-off · 2025–26'],['relief','Lidar relief'],['none','None']];
+const bmEl=document.getElementById('basemap');
+BASEMAPS.forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',k===curBase);
+  b.addEventListener('click',()=>{curBase=k;[...bmEl.children].forEach((x,i)=>x.setAttribute('aria-pressed',BASEMAPS[i][0]===k));refreshBase();});bmEl.appendChild(b);});
+
+/* ---------- lookups ---------- */
+const CLS={4:['High','#c0392b'],3:['Moderate','#ee8a2b'],2:['Low','#f2d34b'],1:['Background','#3f9a90']};
+const PTXT={4:'More likely than not to exceed the residential soil standard for at least one metal (model chance 50% or more).',3:'Roughly a one-in-three to even chance of exceeding it (30–50%).',2:'At or a little above the starting assumption of 15% (15–30%): some evidence, but no source pathway.',1:'Below the starting assumption (under 15%): the evidence made this ground look cleaner than a typical wetland in a built-up watershed.'};
+const BTXT={4:'Top tenth of the shoreline index across all four waters.',3:'Next band of the index, above its 70th percentile.',2:'Middle of the index, above its 40th percentile.',1:'Lowest part of the index.'};
+const UN=S.unit_names;
+const UORD=['NW','WR','SW','ST','SB','PS'];
+const SHORE=['NW','SW','ST','SB'];
+const TERMS=[['cls','Overall class'],['p','Regulated site'],['o','Outfalls'],['r','Road'],['l','Land use'],['t','Inflow mouth'],['d','Dam pool']];
+const TERMTXT={p:'Nearest regulated site (its triage score, fading over about 250 m)',o:'Stormwater outfalls (fading over about 75 m)',r:'Nearest major road (fading over about 60 m)',l:'Land use 15–45 m inland (industrial highest, forest lowest)',t:'Bonus where a tributary enters and drops its sediment',d:'Bonus in the pool behind a dam'};
+const RAMP=['#fff7d6','#fdd38a','#f7a35c','#e8613c','#bd2a2e','#7a0f2b'];
+function rampCol(v){const x=Math.max(0,Math.min(0.9999,v))*(RAMP.length-1);const i=Math.floor(x),f=x-i;const a=RAMP[i],b=RAMP[i+1];
+  const h=s=>[1,3,5].map(j=>parseInt(s.substr(j,2),16));const A=h(a),Bc=h(b);return 'rgb('+A.map((c,j)=>Math.round(c+(Bc[j]-c)*f)).join(',')+')';}
+const SRC=S.src_cats;   // {key:[label,color,shape]}
+
+/* ---------- popups ---------- */
+function tbl(rows){return '<table>'+rows.filter(r=>r&&r[1]!==''&&r[1]!=null).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+'</table>';}
+function pp(title,lead,rows,foot){return `<div class="pp"><h3>${title}</h3>${lead?`<p>${lead}</p>`:''}${rows?tbl(rows):''}${foot?`<p style="margin-top:6px">${foot}</p>`:''}</div>`;}
+const bar=(v,mx)=>`<span class="bar" style="width:${Math.max(2,Math.round(60*v/(mx||1)))}px"></span>${(Math.round(v*100)/100).toFixed(2)}`;
+
+/* ---------- layers ---------- */
+const LAY={}; const fillKeys=new Set();
+LAY.strata=L.geoJSON(D.strata,{renderer:canvas,style:f=>{const c=CLS[f.properties.c][1];return {fillColor:c,color:c,weight:0.5,opacity:0.9,fillOpacity:OP};},
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(()=>pp(esc(UN[o.u])+': '+CLS[o.c][0],PTXT[o.c],[['Area in this class',fmt(ac(o.ha))+' ac ('+fmt(o.ha)+' ha)'],['Share of the unit',pct(100*o.ha/SU[o.u].total_ha)],['Model','Bayesian evidence model, 5 m cells']],'Classes bin the model’s average chance over 300–400 simulations. They are a ranking for testing, not measurements.'));}});
+fillKeys.add('strata');
+let bandBy=TERMS.map(t=>t[0]).includes(Q.get('shore'))?Q.get('shore'):'cls';
+function bandCol(o){return bandBy==='cls'?CLS[o.c][1]:rampCol(o[bandBy]/(S.band_max[bandBy]||1));}
+LAY.band=L.geoJSON(D.band,{renderer:canvas,style:f=>{const c=bandCol(f.properties);return {color:c,weight:4,opacity:0.95,fillColor:c,fillOpacity:0.95,lineJoin:'round'};},
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(()=>pp(esc(UN[o.u])+' shoreline: '+CLS[o.c][0],'Segment '+esc(o.id)+'. Shoreline index '+fmt0(o.s)+' of 100. '+BTXT[o.c],
+   [['Nearest regulated site',o.src?esc(o.src)+(o.sm!=null?' ('+fmt0(o.sm)+' m)':''):'none within reach'],['Stormwater outfalls nearby',o.on?fmt0(o.on):'none'],['Nearest major road',o.rd?esc(o.rd)+' ('+fmt0(o.rm)+' m)':''],['Land use behind the shore',esc(o.lu)],
+    ['h',' '],['Regulated site',bar(o.p,S.band_max.p)],['Outfalls',bar(o.o,S.band_max.o)],['Road',bar(o.r,S.band_max.r)],['Land use',bar(o.l,S.band_max.l)],['Inflow mouth',bar(o.t,S.band_max.t)],['Dam pool',bar(o.d,S.band_max.d)]].map(r=>r[0]==='h'?['<b>What adds up</b>',' ']:r),
+   'A 50 m stretch of a 5 m band along the shore. The index adds six terms built from state records, roads and land use; it ranks where metals could reach the shore, and is not a measurement.'));}});
+LAY.pts=L.geoJSON(D.pts,{pointToLayer:(f,ll)=>{const o=f.properties,c=CLS[o.c][1];return L.circleMarker(ll,{renderer:canvas,radius:o.b?5:4.5,color:o.b?'#111':c,weight:o.b?1.1:2.4,fillColor:o.b?c:'#ffffff',fillOpacity:0.95});},
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(()=>pp('Sample point '+esc(o.id),esc(UN[o.u])+', '+CLS[o.c][0]+' class.',
+   [['Panel',o.b?'Base sample':'Oversample (a replacement)'],['Order in the draw',fmt0(o.o)+' of '+fmt0(S.pts_by_stratum[o.u+o.c])],['Designed for this class',fmt0(o.nb)+' base + '+fmt0(o.no)+' oversample'],['Minimum spacing',fmt0(o.md)+' m'],['Coordinates',f.geometry.coordinates[1].toFixed(5)+', '+f.geometry.coordinates[0].toFixed(5)]],
+   (o.fl?'<b>Small stratum:</b> this class cannot hold a full set of points at 20 m spacing, so the design is short here. ':'')+'Sample in draw order and swap a refused site for the next oversample point of the same unit and class. Points fall on public and private land; ask before going on.'));}});
+const dia=c=>L.divIcon({className:'',html:`<div style="width:9px;height:9px;transform:rotate(45deg);background:${c};border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.55)"></div>`,iconSize:[12,12],iconAnchor:[6,6]});
+LAY.srcs=L.geoJSON(D.srcs,{pointToLayer:(f,ll)=>{const s=SRC[f.properties.k]||['Other','#666'];return L.marker(ll,{icon:dia(s[1]),keyboard:false});},
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(()=>pp(esc(o.n||'Unnamed site'),esc((SRC[o.k]||['Regulated site'])[0])+'.',[['Address',esc(o.a)],['Record',esc(o.r)],['Status',esc(o.st)],['Where its runoff goes',o.to?esc(UN[o.to]):'']],'From '+esc(o.ds)+'. Being on this list means a state record, not a finding that the site pollutes the ponds. The companion source map has every record.'));}});
+LAY.units=L.geoJSON(D.units,{renderer:canvas,style:f=>({color:'#0b3c5d',weight:f.properties.kind==='brook'?3:1.6,opacity:0.9,fill:false,dashArray:f.properties.kind==='swamp'?'5 4':null}),
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(()=>pp(esc(o.name),esc(SU[o.k].status),[['State',esc(o.state)],['Model',esc(SU[o.k].model)]],'Choose it under <b>Place</b> for its numbers.'));}});
+LAY.huc=L.geoJSON(D.huc,{renderer:canvas,interactive:false,style:{color:'#0b4f8a',weight:2.2,dashArray:'10 6',fill:false,opacity:0.9}});
+LAY.water=L.geoJSON(D.water,{renderer:canvas,interactive:false,style:{color:'#2b6f99',weight:0.8,fillColor:'#2b6f99',fillOpacity:0.12}});
+LAY.streams=L.geoJSON(D.streams,{renderer:canvas,interactive:false,style:f=>({color:'#3b8fc4',weight:f.properties.n?1.8:1.1,opacity:0.9})});
+LAY.pplt=L.geoJSON(D.pplt,{renderer:canvas,style:{color:'#a9572a',weight:2.4,fillColor:'#a9572a',fillOpacity:0.12},
+  onEachFeature:(f,l)=>{const o=f.properties;l.bindPopup(pp('PPLT land: '+esc(o.group),'Plat '+esc(o.lot)+', Tiverton.',[['Area (state parcel layer)',fmt(o.acres)+' ac']],'Lot lines from RIDEM’s statewide tax parcels; approximate.'));}});
+fillKeys.add('pplt');
+const roads=L.geoJSON(D.roads,{renderer:canvas,interactive:false,filter:f=>f.properties.c<3,style:f=>({color:'#fffdf5',weight:f.properties.c===1?2.6:1.7,opacity:0.9})});
+const roadsLoc=L.geoJSON(D.roads,{renderer:canvas,interactive:false,filter:f=>f.properties.c===3,style:{color:'#fffdf5',weight:1.1,opacity:0.75}});
+const rl=L.layerGroup();(D.road_labels||[]).forEach(([t,la,lo,z])=>rl.addLayer(L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'rlabel',html:esc(t),iconSize:null})})));
+let roadsOn=true;
+LAY.roads={addTo:()=>{roadsOn=true;roads.addTo(map);rlab();return LAY.roads;},remove:()=>{roadsOn=false;map.removeLayer(roads);map.removeLayer(roadsLoc);map.removeLayer(rl);}};
+function rlab(){const z=map.getZoom();(roadsOn&&z>=14.5)?rl.addTo(map):map.removeLayer(rl);(roadsOn&&z>=13.75)?roadsLoc.addTo(map):map.removeLayer(roadsLoc);}
+map.on('zoomend',rlab);
+function ptSize(){const z=map.getZoom(),s=z<13?0.6:(z<14.5?0.8:1);LAY.pts.eachLayer(l=>{const o=l.feature.properties;l.setRadius((o.b?5:4.5)*s);});}
+map.on('zoomend',ptSize);
+LAY.towns=L.geoJSON(D.towns,{renderer:canvas,interactive:false,style:f=>({color:f.properties.state?'#2b2b2b':'#5a5a5a',weight:f.properties.state?2.4:1.2,dashArray:f.properties.state?'12 4 2 4':'4 4',opacity:0.8,fill:false})});
+const tl=L.layerGroup();(D.town_labels||[]).forEach(([t,la,lo])=>tl.addLayer(L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'tlabel',html:esc(t),iconSize:null})})));
+const wl=L.layerGroup();(D.water_labels||[]).forEach(([t,la,lo])=>wl.addLayer(L.marker([la,lo],{interactive:false,keyboard:false,icon:L.divIcon({className:'wlabel',html:esc(t),iconSize:null})})));
+function lab(){const z=map.getZoom();(z>=12&&z<15.5&&map.hasLayer(LAY.towns))?tl.addTo(map):map.removeLayer(tl);(z>=12.5)?wl.addTo(map):map.removeLayer(wl);}
+map.on('zoomend overlayadd overlayremove',lab);
+
+/* ---------- layer panel ---------- */
+const sw=c=>`<span class="sw" style="background:${c}"></span>`, dt=c=>`<span class="dot" style="background:${c}"></span>`, rg=c=>`<span class="ring" style="border-color:${c}"></span>`, ln=(c,d)=>`<span class="line" style="border-color:${c}${d?';border-top-style:dashed':''}"></span>`;
+const ramp=(cols,lo,hi,mid)=>[[`<span class="rampl"><span>${lo}</span>${mid?`<span>${mid}</span>`:''}<span>${hi}</span></span>`,`<span class="ramp" style="background:linear-gradient(90deg,${cols.join(',')})"></span>`]];
+const swampLeg=[4,3,2,1].map(c=>[`${CLS[c][0]} · ${['','under 15%','15–30%','30–50%','50% or more'][c]}<span class="num">${fmt0(ac(S.swamp_cls_ha[c]))} ac</span>`,sw(CLS[c][1])]);
+const bandLeg=()=>bandBy==='cls'?[4,3,2,1].map(c=>[`${CLS[c][0]}<span class="num">${fmt(S.band_cls_km[c])} km</span>`,ln(CLS[c][1])]):ramp(RAMP,'none','largest','').concat([[`<span>${esc(TERMTXT[bandBy])}</span>`,'<span></span>']]);
+const ptsLeg=[4,3,2,1].map(c=>[`${CLS[c][0]} class`,dt(CLS[c][1])]).concat([['Oversample (replacement) point',rg('#666')]]);
+const dm=c=>`<span class="sq" style="background:${c};border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55)"></span>`;
+const srcLeg=Object.keys(SRC).filter(k=>D.srcs.features.some(f=>f.properties.k===k)).map(k=>[`${SRC[k][0]}<span class="num">${fmt0(D.srcs.features.filter(f=>f.properties.k===k).length)}</span>`,dm(SRC[k][1])]);
+const GROUPS=[
+ {id:'g-hazard',title:'Predicted hazard',open:true,desc:'Two models, one per kind of ground. In the swamps, a Bayesian evidence model gives each 5 m cell a chance of holding metals above the residential soil standard. Along the ponds and the brook, a shoreline index scores a 5 m band in 50 m stretches. Both rank where to test first.',
+  items:[['strata','Swamps: chance of exceeding the standard',true,swampLeg],
+   ['band','Shorelines: hazard index, 5 m band',true,null,true]]},
+ {id:'g-sample',title:'Sampling plan',open:true,desc:fmt0(S.n_pts)+' points drawn by GRTS, a spatially balanced random design: up to '+fmt0(S.pts_per_stratum)+' per class in each unit, in draw order. Base points come first; oversample points replace refusals.',
+  items:[['pts','Sample points ('+fmt0(S.n_pts)+')',true,ptsLeg]]},
+ {id:'g-src',title:'Regulated sites in the drainage',open:false,desc:fmt0(D.srcs.features.length)+' state records whose surface runoff reaches one of the six units, sorted by lidar drainage. The companion source map has every record in the watershed and the land-use history.',
+  items:[['srcs','Regulated sites draining to the units',false,srcLeg]]},
+ {id:'g-water',title:'Water & land',open:true,desc:'The ponds sit in the Quequechan River watershed ('+fmt0(S.huc_km2)+' km², '+fmt0(S.huc_ac)+' acres), which drains through Fall River to Mount Hope Bay.',
+  items:[['units','The six study units',true,[['Ponds and brook',ln('#0b3c5d')],['Swamps (model boundary)',ln('#0b3c5d',true)]]],
+   ['huc','Quequechan River watershed (HUC12)',true,[['USGS Watershed Boundary Dataset',ln('#0b4f8a',true)]]],
+   ['water','Ponds and lakes',true,[['USGS NHD',sw('rgba(43,111,153,.35)')]]],
+   ['streams','Streams',true,[['USGS NHD',ln('#3b8fc4')]]],
+   ['pplt','PPLT lands',true,[['Bears Den tract and Sucker Brook lots',`<span class="sw" style="background:rgba(169,87,42,.18);border:2px solid #a9572a"></span>`]]],
+   ['towns','Town and state lines',true,[['State line',ln('#2b2b2b',true)],['Town line',ln('#5a5a5a',true)]]],
+   ['roads','Roads',true,[['Road (names from zoom 14.5)',ln('#d9d4c4')]]]]}];
+const QL=Q.has('layers')?Q.get('layers').split(',').map(x=>x.trim()):null;
+const ORDER=['huc','water','strata','streams','units','pplt','towns','band','srcs','pts'];
+function restack(){ORDER.forEach(k=>{if(LAY[k]&&map.hasLayer(LAY[k])&&LAY[k].bringToFront)LAY[k].bringToFront();if(k==='towns'&&map.hasLayer(roads))roads.bringToFront();});}
+const add=k=>{k==='roads'?LAY.roads.addTo():LAY[k].addTo(map);}, rem=k=>{k==='roads'?LAY.roads.remove():map.removeLayer(LAY[k]);};
+const checks={};let active=null;
+const gEl=document.getElementById('groups');
+let bandLegEl=null;
+GROUPS.forEach(g=>{const det=document.createElement('details');det.className='grp';det.id=g.id;if(g.open)det.open=true;
+  det.innerHTML=`<summary><h2>${g.title}</h2></summary><p class="gdesc">${g.desc}</p>`;
+  g.items.forEach(([k,label,on,leg,isBand])=>{if(QL)on=QL.includes(k);const d=document.createElement('div');d.className='lay';const id='chk-'+k;
+    const L_=isBand?bandLeg():leg; let legend='';
+    if(L_)legend=`<div class="legend">${L_.map(([t,s])=>/class="ramp"/.test(s)?s+t:s+`<span>${t}</span>`).join('')}</div>`;
+    d.innerHTML=`<label for="${id}"><input type="checkbox" id="${id}" ${on?'checked':''}> <span>${label}</span></label>`+(isBand?`<div class="xtra"><div class="ctl" id="lbl-shore">Color the shorelines by</div><div class="seg small" role="group" aria-labelledby="lbl-shore" id="shoreby"></div></div>`:'')+legend;
+    det.appendChild(d);const c=d.querySelector('input');checks[k]=c;
+    if(isBand)bandLegEl=d.querySelector('.legend');
+    if(on)add(k); c.addEventListener('change',()=>{c.checked?add(k):rem(k);if(active){active.added=active.added.filter(x=>x!==k);active.hidden=active.hidden.filter(x=>x!==k);}restack();lab();});});
+  gEl.appendChild(det);});
+const sbEl=document.getElementById('shoreby');
+function setBandBy(k){bandBy=k;LAY.band.setStyle(f=>{const c=bandCol(f.properties);return {color:c,fillColor:c};});
+  [...sbEl.children].forEach((b,i)=>b.setAttribute('aria-pressed',TERMS[i][0]===k));
+  if(bandLegEl)bandLegEl.innerHTML=bandLeg().map(([t,s])=>/class="ramp"/.test(s)?s+t:s+`<span>${t}</span>`).join('');}
+TERMS.forEach(([k,lab])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;b.setAttribute('aria-pressed',k===bandBy);b.addEventListener('click',()=>setBandBy(k));sbEl.appendChild(b);});
+restack();
+document.getElementById('op').addEventListener('input',e=>{OP=e.target.value/100;
+  LAY.strata.setStyle({fillOpacity:OP});LAY.pplt.setStyle({fillOpacity:Math.min(OP,0.2)});});
+
+/* ---------- places + numbers ---------- */
+const sel=document.getElementById('place'), st=document.getElementById('stats'), pn=document.getElementById('placenote');
+const PLACES=[['all','All six units',S.bbox.all]].concat(UORD.map(k=>[k,UN[k],SU[k].bbox])).concat(S.extra_places.map(p=>[p.k,p.name,p.bbox]));
+PLACES.forEach(([k,lab])=>{const o=document.createElement('option');o.value=k;o.textContent=lab;sel.appendChild(o);});
+function clsRows(h){return [4,3,2,1].filter(c=>h[c]>0).map(c=>[CLS[c][0],fmt(ac(h[c]))+' ac']);}
+function stats(k){let rows=[],note='';
+  if(SU[k]){const u=SU[k];note='<p>'+u.note+'</p>';
+    rows=[['h',u.name],['Status',u.status_short]];
+    if(u.model==='Shoreline index')rows=rows.concat([['Shoreline scored',fmt(u.seg_km)+' km in '+fmt0(u.seg_n)+' stretches'],['High on the index',pct(u.high_pct)+' of its length']]);
+    else rows=rows.concat([['Area modelled',fmt(ac(u.total_ha))+' ac'],['High class',pct(u.high_pct)+' of its area']]);
+    rows=rows.concat([['h','Area by class (5 m band or cells)']]).concat(clsRows(u.cls_ha)).concat([['h','Sampling'],['Points',fmt0(u.pts_base)+' base + '+fmt0(u.pts_over)+' oversample']]);
+    if(u.short_strata.length)rows.push(['w','Short strata (fewer than '+S.pts_per_stratum+' points fit at 20 m spacing): '+u.short_strata.join(', ')+'.']);
+    rows=rows.concat([['h','Its drainage (AGIKS lidar routing)'],['Land whose runoff reaches it first',fmt(u.drain_km2)+' km² ('+fmt0(u.drain_km2*247.105)+' ac)'],['Regulated sites draining to it',fmt0(u.n_srcs)]]);}
+  else if(S.extra_places.find(p=>p.k===k)){const p=S.extra_places.find(p=>p.k===k);note='<p>'+p.note+'</p>';rows=p.rows||[];}
+  else {note='<p>'+S.overview_note+'</p>';
+    rows=[['h','All six units'],['Shoreline scored',fmt(S.band_km)+' km of the four waters'],['Swamp area modelled',fmt(ac(S.swamp_ha))+' ac'],['h','Swamps by class'],...[4,3,2,1].map(c=>[CLS[c][0],fmt(ac(S.swamp_cls_ha[c]))+' ac']),['h','Shorelines by class'],...[4,3,2,1].map(c=>[CLS[c][0],fmt(S.band_cls_km[c])+' km']),['h','Sampling'],['Points',fmt0(S.n_base)+' base + '+fmt0(S.n_over)+' oversample'],['Regulated sites draining to the units',fmt0(D.srcs.features.length)],['w','Classes are a model’s ranking for testing; no soil here has been sampled for metals yet.']];}
+  pn.innerHTML=note;
+  st.innerHTML=rows.map(([a,b])=>a==='h'?`<div class="h">${b}</div>`:(a==='w'?`<div class="w">${b}</div>`:`<div>${a}</div><div class="v">${b}</div>`)).join('');}
+function zoomTo(k){const p=PLACES.find(x=>x[0]===k);if(p)map.fitBounds(p[2],{padding:[24,24],maxZoom:17.5});}
+sel.addEventListener('change',()=>{stats(sel.value);zoomTo(sel.value);});
+const qp=(Q.get('place')||'');
+const p0=PLACES.find(x=>x[0].toLowerCase()===qp.toLowerCase());
+if(p0){sel.value=p0[0];stats(p0[0]);zoomTo(p0[0]);}else{map.fitBounds(PLACES[0][2],{padding:[30,30]});stats('all');}
+refreshBase();lab();ptSize();
+L.control.scale({imperial:true,metric:true}).addTo(map);
+
+/* ---------- downloads (artifact downloads capability on claude.ai, browser download elsewhere) ---------- */
+const DLX=(function(){
+  const dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):null;
+  const csvCell=v=>{v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const csv=(cols,rows)=>{const t=[cols.join(',')].concat(rows.map(r=>cols.map(c=>csvCell(r[c])).join(','))).join('\r\n')+'\r\n';return (/[^\x00-\x7F]/.test(t)?'\uFEFF':'')+t;};
+  const xml=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0;}
+  const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+  const put=(dv,spec)=>spec.forEach(([o,v,n])=>n===4?dv.setUint32(o,v,true):dv.setUint16(o,v,true));
+  function zip(files){
+    const enc=new TextEncoder(),parts=[],cent=[];let off=0;
+    const d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+    files.forEach(f=>{
+      const nm=enc.encode(f.name),dat=enc.encode(f.text),c=crc(dat),h=new DataView(new ArrayBuffer(30)),e=new DataView(new ArrayBuffer(46));
+      put(h,[[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,c,4],[18,dat.length,4],[22,dat.length,4],[26,nm.length,2],[28,0,2]]);
+      put(e,[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,c,4],[20,dat.length,4],[24,dat.length,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]]);
+      parts.push(new Uint8Array(h.buffer),nm,dat);cent.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+dat.length;});
+    const cs=cent.reduce((s,a)=>s+a.length,0),z=new DataView(new ArrayBuffer(22));
+    put(z,[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,cs,4],[16,off,4],[20,0,2]]);
+    return new Blob(parts.concat(cent,[new Uint8Array(z.buffer)]),{type:'application/zip'});}
+  async function save(name,data,say){
+    if(dlP){
+      const ns=await dlP;
+      if(!ns){say('Downloads aren’t available in this view. The same map on GitHub Pages can download.');return;}
+      try{await ns.save({filename:name,data});say('Saved '+name+'.');}
+      catch(e){const c=e&&e.code;say(c==='declined'?'Download cancelled.':c==='rate_limited'?'A download is already waiting for your OK. Try again in a moment.':c==='host_unavailable'?'This app can’t save files. Open the map in a browser or on a computer.':'That download isn’t available here.');}
+      return;}
+    const blob=data instanceof Blob?data:new Blob([data],{type:/\.csv$/.test(name)?'text/csv;charset=utf-8':'text/plain;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);say('Downloaded '+name+'.');}
+  function whenReady(btns,say){if(!dlP)return;btns.forEach(b=>b.disabled=true);dlP.then(ns=>{btns.forEach(b=>b.disabled=!ns);if(!ns)say('Downloads aren’t available in this view. The same map on GitHub Pages can download.');});}
+  const kc=h=>'ff'+h.slice(5,7)+h.slice(3,5)+h.slice(1,3);
+  return {csv,xml,zip,save,whenReady,kc};
+})();
+const today=(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());})();
+/* ---------- download for fieldwork ---------- */
+{
+const uSel=document.getElementById('dl-unit'),nIn=document.getElementById('dl-n'),ovIn=document.getElementById('dl-over'),cntEl=document.getElementById('dl-count'),msgEl=document.getElementById('dl-msg');
+const say=t=>{msgEl.textContent=t;};
+uSel.innerHTML='<option value="all">All six units</option>'+UORD.map(u=>'<option value="'+u+'">'+esc(UN[u])+'</option>').join('');
+const CL=c=>CLS[c][0];
+const NOTE='A sampling plan drawn from a prediction of where shoreline soil and swamp peat are most likely to exceed a residential soil standard for at least one metal. Not test results: no soil or peat here had been sampled for metals when this file was made. Points fall on public and private land; ask the owner before going on. PPLT AGIKS, Pocasset Pokanoket Land Trust.';
+const FCOLS=['point_id','unit_code','unit','predicted_class','panel','draw_order','small_stratum','latitude','longitude','sample_date','crew','depth_cm','sample_type','field_notes','lab_id','Pb_mg_kg','As_mg_kg','Cd_mg_kg','Cr_mg_kg','Cu_mg_kg','Ni_mg_kg','Zn_mg_kg','Hg_mg_kg'];
+const SCOLS=['record_type','name','address','record_id','status','drains_to','data_source','latitude','longitude'];
+const nVal=()=>Math.max(1,Math.min(15,Math.round(+nIn.value)||15));
+function pick(){const u=uSel.value,n=nVal(),ov=ovIn.checked;
+  return D.pts.features.filter(f=>{const o=f.properties;return (u==='all'||o.u===u)&&o.o<=n&&(ov||o.b);})
+    .sort((a,b)=>{const A=a.properties,B=b.properties;return UORD.indexOf(A.u)-UORD.indexOf(B.u)||B.c-A.c||A.o-B.o;});}
+const row=f=>{const o=f.properties,c=f.geometry.coordinates;return {point_id:o.id,unit_code:o.u,unit:UN[o.u],predicted_class:CL(o.c),panel:o.b?'base':'oversample',draw_order:o.o,small_stratum:o.fl?'yes':'no',latitude:c[1].toFixed(6),longitude:c[0].toFixed(6)};};
+const desc=r=>r.unit+', '+r.predicted_class+' (predicted), '+r.panel+', draw '+r.draw_order;
+function tag(){const u=uSel.value,n=nVal();return (u==='all'?'all-units':UN[u].replace(/[^A-Za-z]+/g,'-').replace(/^-|-$/g,''))+(n<15?'_first'+n:'')+(ovIn.checked?'':'_base-only');}
+function upd(){const fs=pick(),ov=fs.filter(f=>!f.properties.b).length;cntEl.textContent=fs.length+' point'+(fs.length===1?'':'s')+' selected'+(ov?', '+ov+' of them oversample':'')+'.';}
+[uSel,nIn,ovIn].forEach(e=>{e.addEventListener('input',upd);e.addEventListener('change',upd);});upd();
+document.getElementById('place').addEventListener('change',e=>{if(UN[e.target.value]){uSel.value=e.target.value;upd();}else if(e.target.value==='all'){uSel.value='all';upd();}});
+function gpx(rs){return '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="PPLT AGIKS" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>Watuppa sample points</name><desc>'+DLX.xml(NOTE)+'</desc></metadata>\n'+rs.map(r=>'<wpt lat="'+r.latitude+'" lon="'+r.longitude+'"><name>'+DLX.xml(r.point_id)+'</name><desc>'+DLX.xml(desc(r))+'</desc><type>'+DLX.xml(r.predicted_class)+'</type></wpt>').join('\n')+'\n</gpx>\n';}
+function kml(rs){const cid={High:4,Moderate:3,Low:2,Background:1};return '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Watuppa sample points</name><description>'+DLX.xml(NOTE)+'</description>\n'+[4,3,2,1].map(c=>'<Style id="c'+c+'"><IconStyle><color>'+DLX.kc(CLS[c][1])+'</color><scale>0.9</scale><Icon><href>https://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>').join('')+'\n'+rs.map(r=>'<Placemark><name>'+DLX.xml(r.point_id)+'</name><description>'+DLX.xml(desc(r))+'</description><styleUrl>#c'+cid[r.predicted_class]+'</styleUrl><Point><coordinates>'+r.longitude+','+r.latitude+',0</coordinates></Point></Placemark>').join('\n')+'\n</Document></kml>\n';}
+function gj(rs){return JSON.stringify({type:'FeatureCollection',name:'watuppa_sample_points',features:rs.map(r=>({type:'Feature',properties:{point_id:r.point_id,unit_code:r.unit_code,unit:r.unit,predicted_class:r.predicted_class,panel:r.panel,draw_order:r.draw_order,small_stratum:r.small_stratum},geometry:{type:'Point',coordinates:[+r.longitude,+r.latitude]}}))});}
+function unitsGJ(){return JSON.stringify({type:'FeatureCollection',name:'watuppa_study_units',features:D.units.features.map(f=>({type:'Feature',properties:{unit_code:f.properties.k,unit:UN[f.properties.k]||f.properties.name,state:f.properties.state,kind:f.properties.kind},geometry:f.geometry}))});}
+function readme(rs){return ['Watuppa Ponds and Pocasset Swamp: sample points','PPLT AGIKS, Pocasset Pokanoket Land Trust. Downloaded '+today+' from '+(D.self_url||'the PPLT AGIKS pollution map')+'.','',
+  'What this is','A sampling plan, not test results. The points were drawn from a model of where shoreline soil (a 5 m band inland of each pond and brook) and swamp peat are most likely to exceed a residential soil standard for at least one metal. No soil or peat here had been sampled for metals when this file was made.','',
+  'Design','GRTS draw (Stevens and Olsen 2004), one stratum per study unit and predicted class, 20 m minimum spacing; the first 15 points of each stratum in draw order. Sample in draw order and swap a refused or unreachable point for the next oversample point of the same unit and class. Any first N points of a stratum stay spatially balanced.','',
+  'This download','Points from: '+uSel.options[uSel.selectedIndex].text+'; first '+nVal()+' of each unit and class; oversample points '+(ovIn.checked?'included':'left out')+'. '+rs.length+' points.','',
+  'Files','field_sheet.csv  the points with blank columns for field notes and lab results (mg/kg)','sample_points.gpx  waypoints for handheld GPS units','sample_points.kml  Google Earth, colored by predicted class','sample_points.geojson  GIS (QGIS, ArcGIS)','study_units.geojson  outlines of the six study units','',
+  'Columns','point_id  unique ID: GR-<unit>-<class>-<draw order>','unit_code  NW North Watuppa Pond, WR Wilson Road pond-swamp, SW South Watuppa Pond, ST Stafford Pond, SB Sucker Brook, PS Pocasset Cedar Swamp','predicted_class  High, Moderate, Low or Background (the model, not a measurement)','panel  base (sample these) or oversample (replacements)','draw_order  order in the GRTS draw within the unit and class','small_stratum  yes where the class could not hold a full set of points at 20 m spacing','latitude, longitude  WGS84 (EPSG:4326), decimal degrees','',
+  'Access','Points fall on public and private land. Ask the owner before going on.',''].join('\r\n');}
+const bCsv=document.getElementById('dl-csv'),bZip=document.getElementById('dl-zip'),bSrc=document.getElementById('dl-src');
+DLX.whenReady([bCsv,bZip,bSrc],say);
+bCsv.addEventListener('click',()=>{const rs=pick().map(row);if(!rs.length){say('No points match.');return;}DLX.save('watuppa_field_sheet_'+tag()+'.csv',DLX.csv(FCOLS,rs),say);});
+bZip.addEventListener('click',()=>{const rs=pick().map(row);if(!rs.length){say('No points match.');return;}
+  DLX.save('watuppa_sample_points_'+tag()+'.zip',DLX.zip([{name:'README.txt',text:readme(rs)},{name:'field_sheet.csv',text:DLX.csv(FCOLS,rs)},{name:'sample_points.gpx',text:gpx(rs)},{name:'sample_points.kml',text:kml(rs)},{name:'sample_points.geojson',text:gj(rs)},{name:'study_units.geojson',text:unitsGJ()}]),say);});
+bSrc.addEventListener('click',()=>{const u=uSel.value;const fs=D.srcs.features.filter(f=>u==='all'||f.properties.to===u);
+  const rs=fs.map(f=>{const o=f.properties,c=f.geometry.coordinates;return {record_type:(SRC[o.k]||['Regulated site'])[0],name:o.n||'',address:o.a||'',record_id:o.r||'',status:o.st||'',drains_to:UN[o.to]||'',data_source:o.ds||'',latitude:c[1].toFixed(6),longitude:c[0].toFixed(6)};});
+  if(!rs.length){say('No regulated sites drain there.');return;}DLX.save('watuppa_sources_'+(u==='all'?'all-units':UN[u].replace(/[^A-Za-z]+/g,'-').replace(/^-|-$/g,''))+'.csv',DLX.csv(SCOLS,rs),say);});
+}
+
+/* ---------- stories ---------- */
+const STORIES=D.stories;
+const KIND={ind:['ind','Indigenous history'],us:['us','Colonial & U.S. history'],geo:['geo','Geology'],eco:['eco','Ecology & water'],tox:['tox','Pollution & health']};
+const sEl=document.getElementById('stories');
+const STORY_LEG={strata:swampLeg,band:[4,3,2,1].map(c=>[CLS[c][0]+' (shoreline)',ln(CLS[c][1])]),pts:ptsLeg,srcs:srcLeg,pplt:[['PPLT lands',sw('rgba(169,87,42,.35)')]]};
+STORIES.forEach(s=>{const d=document.createElement('article');d.className='story';d.id='story-'+s.id;
+  d.innerHTML=`<div class="meta"><span class="chip ${KIND[s.kind][0]}">${KIND[s.kind][1]}</span><span class="chip">${s.era}</span></div><h3>${s.title}</h3>${s.body}<button type="button" class="sbtn" aria-pressed="false">Show on map</button><div class="legend sleg" hidden></div><ul class="src">${s.src.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+  const btn=d.querySelector('.sbtn'),leg=d.querySelector('.sleg');
+  btn.addEventListener('click',()=>{active&&active.s===s?storyOff():storyOn(s,btn,leg);});sEl.appendChild(d);});
+const isOn=k=>checks[k]?checks[k].checked:map.hasLayer(LAY[k]);
+function storyOn(s,btn,leg){if(active)storyOff();const added=[],hidden=[];
+  (s.show.layers||[]).forEach(k=>{if(!LAY[k]||isOn(k))return;if(checks[k])checks[k].checked=true;add(k);added.push(k);});
+  (s.show.hide||[]).forEach(k=>{if(!LAY[k]||!isOn(k))return;if(checks[k])checks[k].checked=false;rem(k);hidden.push(k);});
+  const prevBand=s.show.shore&&s.show.shore!==bandBy?bandBy:null;if(s.show.shore)setBandBy(s.show.shore);
+  active={s,btn,leg,added,hidden,prevBand};btn.textContent='Hide from map';btn.setAttribute('aria-pressed','true');
+  const lk=(s.show.layers||[]).filter(k=>STORY_LEG[k]);if(lk.length){leg.innerHTML=lk.map(k=>STORY_LEG[k].map(([t,v])=>v+`<span>${t}</span>`).join('')).join('');leg.hidden=false;}
+  restack();lab();map.fitBounds(s.show.fit,{padding:[20,20]});if(window.matchMedia('(max-width:820px)').matches)setPanel(false);}
+function storyOff(){if(!active)return;const {btn,leg,added,hidden,prevBand}=active;
+  added.forEach(k=>{if(checks[k])checks[k].checked=false;rem(k);});
+  hidden.forEach(k=>{if(checks[k])checks[k].checked=true;add(k);});if(prevBand!==null)setBandBy(prevBand);
+  btn.textContent='Show on map';btn.setAttribute('aria-pressed','false');leg.hidden=true;leg.innerHTML='';active=null;restack();lab();}
+
+/* ---------- about ---------- */
+document.getElementById('about').innerHTML=D.about;
+
+/* ---------- start: ?tab= / ?story= on GitHub Pages, #story-<id> / #place-<id> / #about where only a hash passes ---------- */
+let booting=true; function openStory(s){setTab('stories');if(!(booting&&Q.get('panel')==='0'))setPanel(true);const el=document.getElementById('story-'+s.id);
+  if(!(active&&active.s===s))storyOn(s,el.querySelector('.sbtn'),el.querySelector('.sleg'));
+  setTimeout(()=>el.scrollIntoView({block:'start'}),150);}
+function route(){const h=decodeURIComponent((location.hash||'').slice(1));if(!h)return;
+  if(h.startsWith('story-')){const s=STORIES.find(x=>x.id===h.slice(6));if(s)openStory(s);}
+  else if(h.startsWith('place-')){const k=h.slice(6);const p=PLACES.find(x=>x[0].toLowerCase()===k.toLowerCase());if(p){setTab('map');sel.value=p[0];stats(p[0]);zoomTo(p[0]);}}
+  else if(TABS.includes(h))setTab(h);}
+window.addEventListener('hashchange',route);
+const QT=Q.get('tab');if(QT&&TABS.includes(QT))setTab(QT);
+const QS=Q.get('story'),s0=QS&&STORIES.find(x=>x.id===QS);
+if(s0)openStory(s0);else route();
+booting=false;
+})();
+</script>
+</body>
+</html>

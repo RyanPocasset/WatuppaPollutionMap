@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="PPLT AGIKS" xmlns="http://www.topografix.com/GPX/1/1">
+<metadata><name>Watuppa sample points</name><desc>A sampling plan drawn from a prediction of where shoreline soil and swamp peat are most likely to exceed a residential soil standard for at least one metal. Not test results: no soil or peat here had been sampled for metals when this file was made. Points fall on public and private land; ask the owner before going on. PPLT AGIKS, Pocasset Pokanoket Land Trust.</desc></metadata>
+<wpt lat="41.706734" lon="-71.119021"><name>GR-NW-HI-01</name><desc>North Watuppa Pond, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.680583" lon="-71.117357"><name>GR-NW-HI-02</name><desc>North Watuppa Pond, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.682105" lon="-71.111064"><name>GR-NW-HI-03</name><desc>North Watuppa Pond, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.680698" lon="-71.116434"><name>GR-NW-HI-04</name><desc>North Watuppa Pond, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.734388" lon="-71.093355"><name>GR-NW-HI-05</name><desc>North Watuppa Pond, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.686332" lon="-71.120660"><name>GR-NW-HI-06</name><desc>North Watuppa Pond, High (predicted), base, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.707357" lon="-71.118849"><name>GR-NW-HI-07</name><desc>North Watuppa Pond, High (predicted), base, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.681159" lon="-71.119694"><name>GR-NW-HI-08</name><desc>North Watuppa Pond, High (predicted), base, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.680714" lon="-71.112804"><name>GR-NW-HI-09</name><desc>North Watuppa Pond, High (predicted), base, draw 9</desc><type>High</type></wpt>
+<wpt lat="41.685950" lon="-71.120764"><name>GR-NW-HI-10</name><desc>North Watuppa Pond, High (predicted), base, draw 10</desc><type>High</type></wpt>
+<wpt lat="41.680813" lon="-71.118410"><name>GR-NW-HI-11</name><desc>North Watuppa Pond, High (predicted), base, draw 11</desc><type>High</type></wpt>
+<wpt lat="41.732922" lon="-71.092452"><name>GR-NW-HI-12</name><desc>North Watuppa Pond, High (predicted), base, draw 12</desc><type>High</type></wpt>
+<wpt lat="41.684485" lon="-71.120717"><name>GR-NW-HI-13</name><desc>North Watuppa Pond, High (predicted), base, draw 13</desc><type>High</type></wpt>
+<wpt lat="41.733126" lon="-71.092403"><name>GR-NW-HI-14</name><desc>North Watuppa Pond, High (predicted), base, draw 14</desc><type>High</type></wpt>
+<wpt lat="41.707767" lon="-71.118533"><name>GR-NW-HI-15</name><desc>North Watuppa Pond, High (predicted), base, draw 15</desc><type>High</type></wpt>
+<wpt lat="41.708092" lon="-71.118060"><name>GR-NW-MO-01</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.692019" lon="-71.099839"><name>GR-NW-MO-02</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.692912" lon="-71.122247"><name>GR-NW-MO-03</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.734858" lon="-71.095260"><name>GR-NW-MO-04</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.680833" lon="-71.112719"><name>GR-NW-MO-05</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.707978" lon="-71.117214"><name>GR-NW-MO-06</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.681221" lon="-71.112280"><name>GR-NW-MO-07</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.691428" lon="-71.122022"><name>GR-NW-MO-08</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.705678" lon="-71.119155"><name>GR-NW-MO-09</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.681828" lon="-71.120466"><name>GR-NW-MO-10</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.690584" lon="-71.121839"><name>GR-NW-MO-11</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.732044" lon="-71.093483"><name>GR-NW-MO-12</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.708068" lon="-71.117740"><name>GR-NW-MO-13</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.680675" lon="-71.115665"><name>GR-NW-MO-14</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.681481" lon="-71.120102"><name>GR-NW-MO-15</name><desc>North Watuppa Pond, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.686994" lon="-71.119988"><name>GR-NW-LO-01</name><desc>North Watuppa Pond, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.734056" lon="-71.102038"><name>GR-NW-LO-02</name><desc>North Watuppa Pond, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.694075" lon="-71.122119"><name>GR-NW-LO-03</name><desc>North Watuppa Pond, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.734545" lon="-71.101618"><name>GR-NW-LO-04</name><desc>North Watuppa Pond, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.704098" lon="-71.095752"><name>GR-NW-LO-05</name><desc>North Watuppa Pond, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.690110" lon="-71.121343"><name>GR-NW-LO-06</name><desc>North Watuppa Pond, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.702454" lon="-71.119714"><name>GR-NW-LO-07</name><desc>North Watuppa Pond, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.736757" lon="-71.098078"><name>GR-NW-LO-08</name><desc>North Watuppa Pond, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.693899" lon="-71.122183"><name>GR-NW-LO-09</name><desc>North Watuppa Pond, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.705279" lon="-71.095286"><name>GR-NW-LO-10</name><desc>North Watuppa Pond, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.681923" lon="-71.111928"><name>GR-NW-LO-11</name><desc>North Watuppa Pond, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.734877" lon="-71.101572"><name>GR-NW-LO-12</name><desc>North Watuppa Pond, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.736608" lon="-71.096985"><name>GR-NW-LO-13</name><desc>North Watuppa Pond, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.732895" lon="-71.102916"><name>GR-NW-LO-14</name><desc>North Watuppa Pond, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.728694" lon="-71.093888"><name>GR-NW-LO-15</name><desc>North Watuppa Pond, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.687856" lon="-71.119981"><name>GR-NW-BA-01</name><desc>North Watuppa Pond, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.725060" lon="-71.095950"><name>GR-NW-BA-02</name><desc>North Watuppa Pond, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.708093" lon="-71.108175"><name>GR-NW-BA-03</name><desc>North Watuppa Pond, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.730174" lon="-71.103488"><name>GR-NW-BA-04</name><desc>North Watuppa Pond, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.719739" lon="-71.093807"><name>GR-NW-BA-05</name><desc>North Watuppa Pond, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.706821" lon="-71.109373"><name>GR-NW-BA-06</name><desc>North Watuppa Pond, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.687438" lon="-71.111190"><name>GR-NW-BA-07</name><desc>North Watuppa Pond, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.713932" lon="-71.108631"><name>GR-NW-BA-08</name><desc>North Watuppa Pond, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.698508" lon="-71.097033"><name>GR-NW-BA-09</name><desc>North Watuppa Pond, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.719444" lon="-71.106923"><name>GR-NW-BA-10</name><desc>North Watuppa Pond, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.710289" lon="-71.095528"><name>GR-NW-BA-11</name><desc>North Watuppa Pond, Background (predicted), base, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.694132" lon="-71.097471"><name>GR-NW-BA-12</name><desc>North Watuppa Pond, Background (predicted), base, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.686592" lon="-71.112141"><name>GR-NW-BA-13</name><desc>North Watuppa Pond, Background (predicted), base, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.714781" lon="-71.108465"><name>GR-NW-BA-14</name><desc>North Watuppa Pond, Background (predicted), base, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.695575" lon="-71.121176"><name>GR-NW-BA-15</name><desc>North Watuppa Pond, Background (predicted), base, draw 15</desc><type>Background</type></wpt>
+<wpt lat="41.749284" lon="-71.099245"><name>GR-WR-HI-01</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.741966" lon="-71.100009"><name>GR-WR-HI-02</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.742550" lon="-71.100260"><name>GR-WR-HI-03</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.743093" lon="-71.099521"><name>GR-WR-HI-04</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.748617" lon="-71.099127"><name>GR-WR-HI-05</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.748685" lon="-71.099402"><name>GR-WR-HI-06</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.741426" lon="-71.100200"><name>GR-WR-HI-07</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.736670" lon="-71.094790"><name>GR-WR-HI-08</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.739777" lon="-71.100782"><name>GR-WR-HI-09</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 9</desc><type>High</type></wpt>
+<wpt lat="41.740307" lon="-71.100823"><name>GR-WR-HI-10</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 10</desc><type>High</type></wpt>
+<wpt lat="41.743132" lon="-71.100146"><name>GR-WR-HI-11</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 11</desc><type>High</type></wpt>
+<wpt lat="41.743372" lon="-71.099787"><name>GR-WR-HI-12</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 12</desc><type>High</type></wpt>
+<wpt lat="41.740502" lon="-71.100568"><name>GR-WR-HI-13</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 13</desc><type>High</type></wpt>
+<wpt lat="41.746824" lon="-71.099453"><name>GR-WR-HI-14</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 14</desc><type>High</type></wpt>
+<wpt lat="41.748705" lon="-71.099743"><name>GR-WR-HI-15</name><desc>Wilson Road pond-swamp, High (predicted), base, draw 15</desc><type>High</type></wpt>
+<wpt lat="41.745141" lon="-71.099338"><name>GR-WR-MO-01</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.744430" lon="-71.099007"><name>GR-WR-MO-02</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.741953" lon="-71.099811"><name>GR-WR-MO-03</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.749607" lon="-71.098400"><name>GR-WR-MO-04</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.741662" lon="-71.100055"><name>GR-WR-MO-05</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.742403" lon="-71.100045"><name>GR-WR-MO-06</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.737429" lon="-71.095343"><name>GR-WR-MO-07</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.744647" lon="-71.099330"><name>GR-WR-MO-08</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.745738" lon="-71.099117"><name>GR-WR-MO-09</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.749011" lon="-71.098393"><name>GR-WR-MO-10</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.737795" lon="-71.095247"><name>GR-WR-MO-11</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.740753" lon="-71.100033"><name>GR-WR-MO-12</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.749150" lon="-71.099528"><name>GR-WR-MO-13</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.740305" lon="-71.100448"><name>GR-WR-MO-14</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.749680" lon="-71.098935"><name>GR-WR-MO-15</name><desc>Wilson Road pond-swamp, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.744341" lon="-71.099014"><name>GR-WR-LO-01</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.738036" lon="-71.095027"><name>GR-WR-LO-02</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.737129" lon="-71.095189"><name>GR-WR-LO-03</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.749466" lon="-71.099364"><name>GR-WR-LO-04</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.748536" lon="-71.098146"><name>GR-WR-LO-05</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.747861" lon="-71.097554"><name>GR-WR-LO-06</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.746737" lon="-71.096243"><name>GR-WR-LO-07</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.745718" lon="-71.099046"><name>GR-WR-LO-08</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.746855" lon="-71.096669"><name>GR-WR-LO-09</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.748801" lon="-71.097307"><name>GR-WR-LO-10</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.747737" lon="-71.096520"><name>GR-WR-LO-11</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.749828" lon="-71.096992"><name>GR-WR-LO-12</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.747213" lon="-71.096684"><name>GR-WR-LO-13</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.749485" lon="-71.097780"><name>GR-WR-LO-14</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.749187" lon="-71.098241"><name>GR-WR-LO-15</name><desc>Wilson Road pond-swamp, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.745973" lon="-71.096131"><name>GR-WR-BA-01</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.739666" lon="-71.096274"><name>GR-WR-BA-02</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.741250" lon="-71.095453"><name>GR-WR-BA-03</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.741360" lon="-71.096368"><name>GR-WR-BA-04</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.744149" lon="-71.098569"><name>GR-WR-BA-05</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.742261" lon="-71.096001"><name>GR-WR-BA-06</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.740322" lon="-71.100365"><name>GR-WR-BA-07</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.742061" lon="-71.096646"><name>GR-WR-BA-08</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.742010" lon="-71.096234"><name>GR-WR-BA-09</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.742752" lon="-71.096490"><name>GR-WR-BA-10</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.741174" lon="-71.097591"><name>GR-WR-BA-11</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.741062" lon="-71.098670"><name>GR-WR-BA-12</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.741438" lon="-71.095898"><name>GR-WR-BA-13</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.740647" lon="-71.095904"><name>GR-WR-BA-14</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.740776" lon="-71.099400"><name>GR-WR-BA-15</name><desc>Wilson Road pond-swamp, Background (predicted), base, draw 15</desc><type>Background</type></wpt>
+<wpt lat="41.679639" lon="-71.123050"><name>GR-SW-HI-01</name><desc>South Watuppa Pond, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.679907" lon="-71.127491"><name>GR-SW-HI-02</name><desc>South Watuppa Pond, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.679583" lon="-71.131668"><name>GR-SW-HI-03</name><desc>South Watuppa Pond, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.678956" lon="-71.114894"><name>GR-SW-HI-04</name><desc>South Watuppa Pond, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.680035" lon="-71.125751"><name>GR-SW-HI-05</name><desc>South Watuppa Pond, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.676421" lon="-71.140361"><name>GR-SW-HI-06</name><desc>South Watuppa Pond, High (predicted), base, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.679690" lon="-71.132477"><name>GR-SW-HI-07</name><desc>South Watuppa Pond, High (predicted), base, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.679855" lon="-71.127937"><name>GR-SW-HI-08</name><desc>South Watuppa Pond, High (predicted), base, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.679801" lon="-71.122724"><name>GR-SW-HI-09</name><desc>South Watuppa Pond, High (predicted), base, draw 9</desc><type>High</type></wpt>
+<wpt lat="41.675355" lon="-71.112113"><name>GR-SW-HI-10</name><desc>South Watuppa Pond, High (predicted), base, draw 10</desc><type>High</type></wpt>
+<wpt lat="41.679781" lon="-71.123367"><name>GR-SW-HI-11</name><desc>South Watuppa Pond, High (predicted), base, draw 11</desc><type>High</type></wpt>
+<wpt lat="41.657421" lon="-71.131551"><name>GR-SW-HI-12</name><desc>South Watuppa Pond, High (predicted), base, draw 12</desc><type>High</type></wpt>
+<wpt lat="41.674698" lon="-71.112240"><name>GR-SW-HI-13</name><desc>South Watuppa Pond, High (predicted), base, draw 13</desc><type>High</type></wpt>
+<wpt lat="41.676734" lon="-71.112477"><name>GR-SW-HI-14</name><desc>South Watuppa Pond, High (predicted), base, draw 14</desc><type>High</type></wpt>
+<wpt lat="41.678766" lon="-71.114476"><name>GR-SW-HI-15</name><desc>South Watuppa Pond, High (predicted), base, draw 15</desc><type>High</type></wpt>
+<wpt lat="41.664263" lon="-71.121481"><name>GR-SW-MO-01</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.665891" lon="-71.116104"><name>GR-SW-MO-02</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.679359" lon="-71.117771"><name>GR-SW-MO-03</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.663465" lon="-71.113329"><name>GR-SW-MO-04</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.664167" lon="-71.114824"><name>GR-SW-MO-05</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.658261" lon="-71.131862"><name>GR-SW-MO-06</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.679227" lon="-71.129741"><name>GR-SW-MO-07</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.664298" lon="-71.113225"><name>GR-SW-MO-08</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.663653" lon="-71.114248"><name>GR-SW-MO-09</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.635031" lon="-71.132144"><name>GR-SW-MO-10</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.637121" lon="-71.133229"><name>GR-SW-MO-11</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.673796" lon="-71.139913"><name>GR-SW-MO-12</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.668862" lon="-71.111931"><name>GR-SW-MO-13</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.675732" lon="-71.140312"><name>GR-SW-MO-14</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.675990" lon="-71.140497"><name>GR-SW-MO-15</name><desc>South Watuppa Pond, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.661413" lon="-71.132838"><name>GR-SW-LO-01</name><desc>South Watuppa Pond, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.641859" lon="-71.133861"><name>GR-SW-LO-02</name><desc>South Watuppa Pond, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.653711" lon="-71.121311"><name>GR-SW-LO-03</name><desc>South Watuppa Pond, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.663231" lon="-71.133468"><name>GR-SW-LO-04</name><desc>South Watuppa Pond, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.642899" lon="-71.122838"><name>GR-SW-LO-05</name><desc>South Watuppa Pond, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.657501" lon="-71.121513"><name>GR-SW-LO-06</name><desc>South Watuppa Pond, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.655860" lon="-71.121452"><name>GR-SW-LO-07</name><desc>South Watuppa Pond, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.639575" lon="-71.129925"><name>GR-SW-LO-08</name><desc>South Watuppa Pond, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.666168" lon="-71.135906"><name>GR-SW-LO-09</name><desc>South Watuppa Pond, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.643244" lon="-71.134094"><name>GR-SW-LO-10</name><desc>South Watuppa Pond, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.638227" lon="-71.134008"><name>GR-SW-LO-11</name><desc>South Watuppa Pond, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.647572" lon="-71.120101"><name>GR-SW-LO-12</name><desc>South Watuppa Pond, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.644599" lon="-71.128855"><name>GR-SW-LO-13</name><desc>South Watuppa Pond, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.653389" lon="-71.131345"><name>GR-SW-LO-14</name><desc>South Watuppa Pond, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.652145" lon="-71.120868"><name>GR-SW-LO-15</name><desc>South Watuppa Pond, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.670689" lon="-71.140605"><name>GR-SW-BA-01</name><desc>South Watuppa Pond, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.635314" lon="-71.132008"><name>GR-SW-BA-02</name><desc>South Watuppa Pond, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.636747" lon="-71.131114"><name>GR-SW-BA-03</name><desc>South Watuppa Pond, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.648310" lon="-71.131154"><name>GR-SW-BA-04</name><desc>South Watuppa Pond, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.669921" lon="-71.139959"><name>GR-SW-BA-05</name><desc>South Watuppa Pond, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.646995" lon="-71.131260"><name>GR-SW-BA-06</name><desc>South Watuppa Pond, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.636038" lon="-71.132812"><name>GR-SW-BA-07</name><desc>South Watuppa Pond, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.637271" lon="-71.131880"><name>GR-SW-BA-08</name><desc>South Watuppa Pond, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.647933" lon="-71.131177"><name>GR-SW-BA-09</name><desc>South Watuppa Pond, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.637209" lon="-71.132466"><name>GR-SW-BA-10</name><desc>South Watuppa Pond, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.674101" lon="-71.139644"><name>GR-SW-BA-11</name><desc>South Watuppa Pond, Background (predicted), base, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.667277" lon="-71.111838"><name>GR-SW-BA-12</name><desc>South Watuppa Pond, Background (predicted), base, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.636261" lon="-71.130876"><name>GR-SW-BA-13</name><desc>South Watuppa Pond, Background (predicted), base, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.672776" lon="-71.142053"><name>GR-SW-BA-14</name><desc>South Watuppa Pond, Background (predicted), base, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.643721" lon="-71.121410"><name>GR-SW-BA-15</name><desc>South Watuppa Pond, Background (predicted), base, draw 15</desc><type>Background</type></wpt>
+<wpt lat="41.650400" lon="-71.154409"><name>GR-ST-HI-01</name><desc>Stafford Pond, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.633230" lon="-71.148416"><name>GR-ST-HI-02</name><desc>Stafford Pond, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.654576" lon="-71.159471"><name>GR-ST-HI-03</name><desc>Stafford Pond, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.654787" lon="-71.160205"><name>GR-ST-HI-04</name><desc>Stafford Pond, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.650646" lon="-71.154817"><name>GR-ST-HI-05</name><desc>Stafford Pond, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.654884" lon="-71.160460"><name>GR-ST-HI-06</name><desc>Stafford Pond, High (predicted), base, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.650583" lon="-71.154532"><name>GR-ST-HI-07</name><desc>Stafford Pond, High (predicted), base, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.628965" lon="-71.155190"><name>GR-ST-HI-08</name><desc>Stafford Pond, High (predicted), base, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.650545" lon="-71.155298"><name>GR-ST-HI-09</name><desc>Stafford Pond, High (predicted), oversample, draw 9</desc><type>High</type></wpt>
+<wpt lat="41.633758" lon="-71.148971"><name>GR-ST-HI-10</name><desc>Stafford Pond, High (predicted), oversample, draw 10</desc><type>High</type></wpt>
+<wpt lat="41.632945" lon="-71.148618"><name>GR-ST-HI-11</name><desc>Stafford Pond, High (predicted), oversample, draw 11</desc><type>High</type></wpt>
+<wpt lat="41.629380" lon="-71.155559"><name>GR-ST-HI-12</name><desc>Stafford Pond, High (predicted), oversample, draw 12</desc><type>High</type></wpt>
+<wpt lat="41.628178" lon="-71.153968"><name>GR-ST-MO-01</name><desc>Stafford Pond, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.650437" lon="-71.155413"><name>GR-ST-MO-02</name><desc>Stafford Pond, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.641049" lon="-71.150615"><name>GR-ST-MO-03</name><desc>Stafford Pond, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.644334" lon="-71.150458"><name>GR-ST-MO-04</name><desc>Stafford Pond, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.634180" lon="-71.150655"><name>GR-ST-MO-05</name><desc>Stafford Pond, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.645929" lon="-71.154691"><name>GR-ST-MO-06</name><desc>Stafford Pond, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.641281" lon="-71.150460"><name>GR-ST-MO-07</name><desc>Stafford Pond, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.645492" lon="-71.151064"><name>GR-ST-MO-08</name><desc>Stafford Pond, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.654626" lon="-71.159507"><name>GR-ST-MO-09</name><desc>Stafford Pond, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.640910" lon="-71.150864"><name>GR-ST-MO-10</name><desc>Stafford Pond, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.639404" lon="-71.161427"><name>GR-ST-MO-11</name><desc>Stafford Pond, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.628600" lon="-71.149695"><name>GR-ST-MO-12</name><desc>Stafford Pond, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.645750" lon="-71.151788"><name>GR-ST-MO-13</name><desc>Stafford Pond, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.628540" lon="-71.154365"><name>GR-ST-MO-14</name><desc>Stafford Pond, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.629657" lon="-71.149498"><name>GR-ST-MO-15</name><desc>Stafford Pond, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.631564" lon="-71.148959"><name>GR-ST-LO-01</name><desc>Stafford Pond, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.636972" lon="-71.151284"><name>GR-ST-LO-02</name><desc>Stafford Pond, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.636474" lon="-71.150715"><name>GR-ST-LO-03</name><desc>Stafford Pond, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.648555" lon="-71.153285"><name>GR-ST-LO-04</name><desc>Stafford Pond, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.641968" lon="-71.150076"><name>GR-ST-LO-05</name><desc>Stafford Pond, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.630354" lon="-71.149461"><name>GR-ST-LO-06</name><desc>Stafford Pond, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.649508" lon="-71.158556"><name>GR-ST-LO-07</name><desc>Stafford Pond, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.627245" lon="-71.152542"><name>GR-ST-LO-08</name><desc>Stafford Pond, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.646054" lon="-71.153004"><name>GR-ST-LO-09</name><desc>Stafford Pond, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.648174" lon="-71.153336"><name>GR-ST-LO-10</name><desc>Stafford Pond, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.648568" lon="-71.157728"><name>GR-ST-LO-11</name><desc>Stafford Pond, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.634391" lon="-71.150338"><name>GR-ST-LO-12</name><desc>Stafford Pond, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.648811" lon="-71.158102"><name>GR-ST-LO-13</name><desc>Stafford Pond, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.649481" lon="-71.153689"><name>GR-ST-LO-14</name><desc>Stafford Pond, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.639587" lon="-71.151787"><name>GR-ST-LO-15</name><desc>Stafford Pond, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.635447" lon="-71.159774"><name>GR-ST-BA-01</name><desc>Stafford Pond, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.636738" lon="-71.160350"><name>GR-ST-BA-02</name><desc>Stafford Pond, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.649595" lon="-71.161506"><name>GR-ST-BA-03</name><desc>Stafford Pond, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.650916" lon="-71.159170"><name>GR-ST-BA-04</name><desc>Stafford Pond, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.643820" lon="-71.162513"><name>GR-ST-BA-05</name><desc>Stafford Pond, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.634593" lon="-71.159227"><name>GR-ST-BA-06</name><desc>Stafford Pond, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.638161" lon="-71.160797"><name>GR-ST-BA-07</name><desc>Stafford Pond, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.650642" lon="-71.161601"><name>GR-ST-BA-08</name><desc>Stafford Pond, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.648888" lon="-71.161867"><name>GR-ST-BA-09</name><desc>Stafford Pond, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.642605" lon="-71.162657"><name>GR-ST-BA-10</name><desc>Stafford Pond, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.648604" lon="-71.163111"><name>GR-ST-BA-11</name><desc>Stafford Pond, Background (predicted), base, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.643277" lon="-71.162710"><name>GR-ST-BA-12</name><desc>Stafford Pond, Background (predicted), base, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.644593" lon="-71.162200"><name>GR-ST-BA-13</name><desc>Stafford Pond, Background (predicted), base, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.647826" lon="-71.153404"><name>GR-ST-BA-14</name><desc>Stafford Pond, Background (predicted), base, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.640052" lon="-71.161516"><name>GR-ST-BA-15</name><desc>Stafford Pond, Background (predicted), base, draw 15</desc><type>Background</type></wpt>
+<wpt lat="41.656816" lon="-71.162092"><name>GR-SB-HI-01</name><desc>Sucker Brook, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.666751" lon="-71.157505"><name>GR-SB-HI-02</name><desc>Sucker Brook, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.666645" lon="-71.157635"><name>GR-SB-HI-03</name><desc>Sucker Brook, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.656481" lon="-71.161918"><name>GR-SB-HI-04</name><desc>Sucker Brook, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.656342" lon="-71.161871"><name>GR-SB-HI-05</name><desc>Sucker Brook, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.657096" lon="-71.162261"><name>GR-SB-HI-06</name><desc>Sucker Brook, High (predicted), oversample, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.656677" lon="-71.161994"><name>GR-SB-HI-07</name><desc>Sucker Brook, High (predicted), oversample, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.656973" lon="-71.162111"><name>GR-SB-HI-08</name><desc>Sucker Brook, High (predicted), oversample, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.655823" lon="-71.161245"><name>GR-SB-MO-01</name><desc>Sucker Brook, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.672926" lon="-71.144555"><name>GR-SB-MO-02</name><desc>Sucker Brook, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.655557" lon="-71.160919"><name>GR-SB-MO-03</name><desc>Sucker Brook, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.655087" lon="-71.160540"><name>GR-SB-MO-04</name><desc>Sucker Brook, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.669577" lon="-71.156757"><name>GR-SB-MO-05</name><desc>Sucker Brook, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.670621" lon="-71.154503"><name>GR-SB-MO-06</name><desc>Sucker Brook, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.664877" lon="-71.159196"><name>GR-SB-MO-07</name><desc>Sucker Brook, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.657203" lon="-71.162223"><name>GR-SB-MO-08</name><desc>Sucker Brook, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.655410" lon="-71.160734"><name>GR-SB-MO-09</name><desc>Sucker Brook, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.664570" lon="-71.159708"><name>GR-SB-MO-10</name><desc>Sucker Brook, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.666263" lon="-71.158288"><name>GR-SB-MO-11</name><desc>Sucker Brook, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.656320" lon="-71.161815"><name>GR-SB-MO-12</name><desc>Sucker Brook, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.670413" lon="-71.154983"><name>GR-SB-MO-13</name><desc>Sucker Brook, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.672850" lon="-71.144895"><name>GR-SB-MO-14</name><desc>Sucker Brook, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.658111" lon="-71.161984"><name>GR-SB-MO-15</name><desc>Sucker Brook, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.660246" lon="-71.162080"><name>GR-SB-LO-01</name><desc>Sucker Brook, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.670397" lon="-71.150661"><name>GR-SB-LO-02</name><desc>Sucker Brook, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.659950" lon="-71.162299"><name>GR-SB-LO-03</name><desc>Sucker Brook, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.663384" lon="-71.160857"><name>GR-SB-LO-04</name><desc>Sucker Brook, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.670406" lon="-71.151414"><name>GR-SB-LO-05</name><desc>Sucker Brook, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.661687" lon="-71.162055"><name>GR-SB-LO-06</name><desc>Sucker Brook, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.659258" lon="-71.162560"><name>GR-SB-LO-07</name><desc>Sucker Brook, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.667931" lon="-71.157028"><name>GR-SB-LO-08</name><desc>Sucker Brook, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.667405" lon="-71.157392"><name>GR-SB-LO-09</name><desc>Sucker Brook, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.670382" lon="-71.151826"><name>GR-SB-LO-10</name><desc>Sucker Brook, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.666218" lon="-71.158541"><name>GR-SB-LO-11</name><desc>Sucker Brook, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.673420" lon="-71.143215"><name>GR-SB-LO-12</name><desc>Sucker Brook, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.658670" lon="-71.161918"><name>GR-SB-LO-13</name><desc>Sucker Brook, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.670575" lon="-71.153763"><name>GR-SB-LO-14</name><desc>Sucker Brook, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.660949" lon="-71.161782"><name>GR-SB-LO-15</name><desc>Sucker Brook, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.670790" lon="-71.149105"><name>GR-SB-BA-01</name><desc>Sucker Brook, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.672461" lon="-71.146324"><name>GR-SB-BA-02</name><desc>Sucker Brook, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.671358" lon="-71.147711"><name>GR-SB-BA-03</name><desc>Sucker Brook, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.670389" lon="-71.151284"><name>GR-SB-BA-04</name><desc>Sucker Brook, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.671381" lon="-71.148410"><name>GR-SB-BA-05</name><desc>Sucker Brook, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.671016" lon="-71.148879"><name>GR-SB-BA-06</name><desc>Sucker Brook, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.671606" lon="-71.147408"><name>GR-SB-BA-07</name><desc>Sucker Brook, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.671170" lon="-71.148754"><name>GR-SB-BA-08</name><desc>Sucker Brook, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.672388" lon="-71.146790"><name>GR-SB-BA-09</name><desc>Sucker Brook, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.671393" lon="-71.148080"><name>GR-SB-BA-10</name><desc>Sucker Brook, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.670442" lon="-71.152171"><name>GR-SB-BA-11</name><desc>Sucker Brook, Background (predicted), oversample, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.670596" lon="-71.149474"><name>GR-SB-BA-12</name><desc>Sucker Brook, Background (predicted), oversample, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.670397" lon="-71.150850"><name>GR-SB-BA-13</name><desc>Sucker Brook, Background (predicted), oversample, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.670407" lon="-71.152513"><name>GR-SB-BA-14</name><desc>Sucker Brook, Background (predicted), oversample, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.671364" lon="-71.147457"><name>GR-SB-BA-15</name><desc>Sucker Brook, Background (predicted), oversample, draw 15</desc><type>Background</type></wpt>
+<wpt lat="41.664648" lon="-71.171884"><name>GR-PS-HI-01</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 1</desc><type>High</type></wpt>
+<wpt lat="41.665650" lon="-71.169380"><name>GR-PS-HI-02</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 2</desc><type>High</type></wpt>
+<wpt lat="41.654563" lon="-71.177271"><name>GR-PS-HI-03</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 3</desc><type>High</type></wpt>
+<wpt lat="41.663885" lon="-71.176406"><name>GR-PS-HI-04</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 4</desc><type>High</type></wpt>
+<wpt lat="41.665207" lon="-71.159692"><name>GR-PS-HI-05</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 5</desc><type>High</type></wpt>
+<wpt lat="41.659313" lon="-71.169347"><name>GR-PS-HI-06</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 6</desc><type>High</type></wpt>
+<wpt lat="41.663996" lon="-71.177049"><name>GR-PS-HI-07</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 7</desc><type>High</type></wpt>
+<wpt lat="41.665260" lon="-71.163440"><name>GR-PS-HI-08</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 8</desc><type>High</type></wpt>
+<wpt lat="41.666236" lon="-71.174402"><name>GR-PS-HI-09</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 9</desc><type>High</type></wpt>
+<wpt lat="41.665018" lon="-71.159445"><name>GR-PS-HI-10</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 10</desc><type>High</type></wpt>
+<wpt lat="41.659790" lon="-71.175880"><name>GR-PS-HI-11</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 11</desc><type>High</type></wpt>
+<wpt lat="41.664928" lon="-71.170450"><name>GR-PS-HI-12</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 12</desc><type>High</type></wpt>
+<wpt lat="41.665481" lon="-71.172896"><name>GR-PS-HI-13</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 13</desc><type>High</type></wpt>
+<wpt lat="41.659587" lon="-71.176096"><name>GR-PS-HI-14</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 14</desc><type>High</type></wpt>
+<wpt lat="41.666888" lon="-71.167687"><name>GR-PS-HI-15</name><desc>Pocasset Cedar Swamp, High (predicted), base, draw 15</desc><type>High</type></wpt>
+<wpt lat="41.657507" lon="-71.173435"><name>GR-PS-MO-01</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 1</desc><type>Moderate</type></wpt>
+<wpt lat="41.658568" lon="-71.170367"><name>GR-PS-MO-02</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 2</desc><type>Moderate</type></wpt>
+<wpt lat="41.658887" lon="-71.176713"><name>GR-PS-MO-03</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 3</desc><type>Moderate</type></wpt>
+<wpt lat="41.661727" lon="-71.173267"><name>GR-PS-MO-04</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 4</desc><type>Moderate</type></wpt>
+<wpt lat="41.664083" lon="-71.159553"><name>GR-PS-MO-05</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 5</desc><type>Moderate</type></wpt>
+<wpt lat="41.660985" lon="-71.176205"><name>GR-PS-MO-06</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 6</desc><type>Moderate</type></wpt>
+<wpt lat="41.662091" lon="-71.166864"><name>GR-PS-MO-07</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 7</desc><type>Moderate</type></wpt>
+<wpt lat="41.664296" lon="-71.165069"><name>GR-PS-MO-08</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 8</desc><type>Moderate</type></wpt>
+<wpt lat="41.658720" lon="-71.170082"><name>GR-PS-MO-09</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 9</desc><type>Moderate</type></wpt>
+<wpt lat="41.658383" lon="-71.172244"><name>GR-PS-MO-10</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 10</desc><type>Moderate</type></wpt>
+<wpt lat="41.665572" lon="-71.173511"><name>GR-PS-MO-11</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 11</desc><type>Moderate</type></wpt>
+<wpt lat="41.657584" lon="-71.171683"><name>GR-PS-MO-12</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 12</desc><type>Moderate</type></wpt>
+<wpt lat="41.661846" lon="-71.163159"><name>GR-PS-MO-13</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 13</desc><type>Moderate</type></wpt>
+<wpt lat="41.662468" lon="-71.172228"><name>GR-PS-MO-14</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 14</desc><type>Moderate</type></wpt>
+<wpt lat="41.665005" lon="-71.167536"><name>GR-PS-MO-15</name><desc>Pocasset Cedar Swamp, Moderate (predicted), base, draw 15</desc><type>Moderate</type></wpt>
+<wpt lat="41.663827" lon="-71.171955"><name>GR-PS-LO-01</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 1</desc><type>Low</type></wpt>
+<wpt lat="41.651812" lon="-71.176643"><name>GR-PS-LO-02</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 2</desc><type>Low</type></wpt>
+<wpt lat="41.662523" lon="-71.173665"><name>GR-PS-LO-03</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 3</desc><type>Low</type></wpt>
+<wpt lat="41.658383" lon="-71.176085"><name>GR-PS-LO-04</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 4</desc><type>Low</type></wpt>
+<wpt lat="41.665243" lon="-71.175200"><name>GR-PS-LO-05</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 5</desc><type>Low</type></wpt>
+<wpt lat="41.662813" lon="-71.173796"><name>GR-PS-LO-06</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 6</desc><type>Low</type></wpt>
+<wpt lat="41.654310" lon="-71.178283"><name>GR-PS-LO-07</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 7</desc><type>Low</type></wpt>
+<wpt lat="41.655178" lon="-71.176099"><name>GR-PS-LO-08</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 8</desc><type>Low</type></wpt>
+<wpt lat="41.663641" lon="-71.166703"><name>GR-PS-LO-09</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 9</desc><type>Low</type></wpt>
+<wpt lat="41.663502" lon="-71.173360"><name>GR-PS-LO-10</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 10</desc><type>Low</type></wpt>
+<wpt lat="41.660580" lon="-71.163332"><name>GR-PS-LO-11</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 11</desc><type>Low</type></wpt>
+<wpt lat="41.664211" lon="-71.159541"><name>GR-PS-LO-12</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 12</desc><type>Low</type></wpt>
+<wpt lat="41.657347" lon="-71.175813"><name>GR-PS-LO-13</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 13</desc><type>Low</type></wpt>
+<wpt lat="41.658603" lon="-71.163178"><name>GR-PS-LO-14</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 14</desc><type>Low</type></wpt>
+<wpt lat="41.662961" lon="-71.173559"><name>GR-PS-LO-15</name><desc>Pocasset Cedar Swamp, Low (predicted), base, draw 15</desc><type>Low</type></wpt>
+<wpt lat="41.662335" lon="-71.173815"><name>GR-PS-BA-01</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 1</desc><type>Background</type></wpt>
+<wpt lat="41.662851" lon="-71.173006"><name>GR-PS-BA-02</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 2</desc><type>Background</type></wpt>
+<wpt lat="41.659611" lon="-71.162573"><name>GR-PS-BA-03</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 3</desc><type>Background</type></wpt>
+<wpt lat="41.659035" lon="-71.173373"><name>GR-PS-BA-04</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 4</desc><type>Background</type></wpt>
+<wpt lat="41.668996" lon="-71.167105"><name>GR-PS-BA-05</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 5</desc><type>Background</type></wpt>
+<wpt lat="41.657705" lon="-71.172046"><name>GR-PS-BA-06</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 6</desc><type>Background</type></wpt>
+<wpt lat="41.662646" lon="-71.171144"><name>GR-PS-BA-07</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 7</desc><type>Background</type></wpt>
+<wpt lat="41.660446" lon="-71.173771"><name>GR-PS-BA-08</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 8</desc><type>Background</type></wpt>
+<wpt lat="41.663643" lon="-71.166891"><name>GR-PS-BA-09</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 9</desc><type>Background</type></wpt>
+<wpt lat="41.660754" lon="-71.172467"><name>GR-PS-BA-10</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 10</desc><type>Background</type></wpt>
+<wpt lat="41.660916" lon="-71.173046"><name>GR-PS-BA-11</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 11</desc><type>Background</type></wpt>
+<wpt lat="41.657633" lon="-71.174770"><name>GR-PS-BA-12</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 12</desc><type>Background</type></wpt>
+<wpt lat="41.661648" lon="-71.170750"><name>GR-PS-BA-13</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 13</desc><type>Background</type></wpt>
+<wpt lat="41.657940" lon="-71.175150"><name>GR-PS-BA-14</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 14</desc><type>Background</type></wpt>
+<wpt lat="41.659671" lon="-71.173767"><name>GR-PS-BA-15</name><desc>Pocasset Cedar Swamp, Background (predicted), base, draw 15</desc><type>Background</type></wpt>
+</gpx>
